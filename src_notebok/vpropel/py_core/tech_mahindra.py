@@ -43,12 +43,12 @@ def count_string_word2(words : str) -> dict:
   return d1
 
 
-text = 'I think coding is fun.. fun Fun fun!'
-for key,val in count_string_word(text).items():
-  print(f'{key} - {val}')
+# text = 'I think coding is fun.. fun Fun fun!'
+# for key,val in count_string_word(text).items():
+#   print(f'{key} - {val}')
 
-for key,val in count_string_word2(text).items():
-  print(f'{key} - {val}')
+# for key,val in count_string_word2(text).items():
+#   print(f'{key} - {val}')
 
 
    
@@ -103,8 +103,35 @@ def stemmed_word(string : str) -> str:
 
     return resp.strip()
 
-# text = 'an extremely dangerous dog is barking'
-# resp = stemmed_word(string = text)
-# print("text = ",text)
-# print("resp = ",resp)
+
+def stemmed_word2(string: str) -> str:
+    
+    words = text.split()
+    word_arr = []
+    for word in words:
+        if word.endswith("ing"):
+            clean_word = word[:-3]
+            # print(f"{word} ->{clean_word}")
+        elif word.endswith("ly"):
+            clean_word = word[:-2]
+            # print(f"{word} ->{clean_word}")
+        elif word.endswith("ed"):
+            clean_word = word[:-2]
+            # print(f"{word} ->{clean_word}")
+        else:
+            clean_word = word
+
+        ws = clean_word[:9] if len(clean_word) > 8 else clean_word
+        word_arr.append(ws)
+    resp = " ".join(word_arr)
+    return resp
+
+text = 'an extremely dangerous dog is barking'
+resp = stemmed_word(string = text)
+print("text = ",text)
+print("resp = ",resp)
+print("*************")
+resp = stemmed_word2(string = text)
+print("resp = ",resp)
+
 
