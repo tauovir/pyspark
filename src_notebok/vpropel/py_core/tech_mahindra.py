@@ -34,10 +34,24 @@ def count_string_word(text):
   return word_count
 
 
+def count_string_word2(words : str) -> dict:
+  import collections
+  clean_words = []
+  for word in words.split():
+    clean_words.append(remove_special_char(word))
+  d1 = dict(collections.Counter(clean_words))
+  return d1
+
+
 text = 'I think coding is fun.. fun Fun fun!'
 for key,val in count_string_word(text).items():
   print(f'{key} - {val}')
 
+for key,val in count_string_word2(text).items():
+  print(f'{key} - {val}')
+
+
+   
 
 
 """
@@ -89,8 +103,8 @@ def stemmed_word(string : str) -> str:
 
     return resp.strip()
 
-text = 'an extremely dangerous dog is barking'
-resp = stemmed_word(string = text)
-print("text = ",text)
-print("resp = ",resp)
+# text = 'an extremely dangerous dog is barking'
+# resp = stemmed_word(string = text)
+# print("text = ",text)
+# print("resp = ",resp)
 
